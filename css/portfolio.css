@@ -210,6 +210,14 @@ a { color: inherit; }
 /* contact photo */
 .polaroid { position: relative; width: 220px; margin: 0 0 30px; padding: 10px 10px 0; background: #f7f5ee; transform: rotate(-3deg); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
 .polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(2deg); background: rgba(255, 79, 31, .78); }
-.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .polaroid figcaption { padding: 10px 2px 12px; font: 500 13px/1 var(--mono); color: var(--ink); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .polaroid { transform: none; } }
+
+/* win sheet + small icons */
+.sheet-win .sheet-bar { background: var(--signal); color: #fff; }
+.sheet-win .status::before { background: #fff; }
+.ico-term { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: var(--ink); color: #3ee07a; }
+.mini-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .mini-grid { grid-template-columns: 1fr; } }
