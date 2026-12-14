@@ -41,7 +41,7 @@ a { color: inherit; }
   background: rgba(16, 14, 26, .94);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -.02em; }
-.brand-dot { width: 26px; height: 26px; border-radius: 9px; background: conic-gradient(from 210deg, var(--purple), var(--sky), var(--sun), var(--pink), var(--purple)); }
+.brand-dot { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--purple); }
 .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav ul a { display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
 .nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, .07); }
@@ -144,7 +144,7 @@ main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-s
 /* team */
 .team { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .member { display: flex; gap: 22px; align-items: flex-start; padding: 30px; border-radius: 28px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
-.member img { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(140deg, var(--purple), var(--sky)); flex: none; }
+.member img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: linear-gradient(140deg, var(--purple), var(--sky)); flex: none; }
 .member h3 { font-size: 26px; margin-bottom: 4px; }
 .member .role { color: var(--sun); font-weight: 600; font-size: 14px; margin: 0 0 10px; }
 .member p { margin: 0; color: var(--muted); }
