@@ -1,5 +1,7 @@
 // Site: nav, scroll reveal, contact form, and live wallpapers from the Wallycon feed.
 const FEED = 'https://raw.githubusercontent.com/SturdyKnight/walls-server/main/wallycon.json';
+const CONTACT_API = 'https://suraj-contact.vercel.app/api/contact';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.suraj.wallycon';
 
 const nav = document.querySelector('.nav');
 const toggle = document.querySelector('.nav-toggle');
@@ -19,15 +21,17 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const collsOf = w => (w.collections || '').split(',').map(s => s.trim()).filter(Boolean);
-// light thumbnail where the feed has one (imgur "h" / pinimg 474x), else the full image
-const thumb = w => w.thumbnail || w.url;
+// small thumbnails: imgur "m" (320px) instead of "h" (1024px), pinimg 236x instead of 474x
+const thumb = w => (w.thumbnail || w.url)
+  .replace(/^(https:\/\/i\.imgur\.com\/\w{7})h\.(jpg|jpeg|png)$/, '$1m.$2')
+  .replace('/474x/', '/236x/');
 
-function tile(w) {
+function tile(w, eager) {
   const f = document.createElement('figure');
   f.className = 'tile';
-  f.style.margin = '0';
   const img = new Image();
-  img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  img.loading = eager ? 'eager' : 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  img.width = 236; img.height = 472;
   img.src = thumb(w); img.alt = w.name ? `${w.name} wallpaper` : 'Wallpaper';
   img.onerror = () => f.remove();
   const cap = document.createElement('figcaption');
@@ -37,12 +41,17 @@ function tile(w) {
 }
 
 function buildWall(el, walls) {
-  const picks = shuffle(walls.filter(w => w.thumbnail && w.thumbnail !== w.url).slice()).slice(0, 30);
+  const picks = shuffle(walls.filter(w => w.thumbnail && w.thumbnail !== w.url)).slice(0, 15);
   if (picks.length < 9) return;
   el.querySelectorAll('.track').forEach((track, i) => {
     const mine = picks.filter((_, k) => k % 3 === i);
-    track.replaceChildren(...mine.map(tile), ...mine.map(tile)); // doubled for a seamless loop
+    track.replaceChildren(...mine.map(w => tile(w, true)), ...mine.map(w => tile(w, false))); // doubled for a seamless loop
   });
+  // only animate while visible and the tab is active
+  let visible = true;
+  const sync = () => el.classList.toggle('paused', !visible || document.hidden);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(el);
+  document.addEventListener('visibilitychange', sync);
 }
 
 function buildCollections(el, walls, limit) {
@@ -56,11 +65,10 @@ function buildCollections(el, walls, limit) {
   el.replaceChildren(...top.map(([name, list]) => {
     const a = document.createElement('a');
     a.className = 'coll';
-    a.href = 'https://play.google.com/store/apps/details?id=com.suraj.wallycon';
-    a.target = '_blank'; a.rel = 'noopener';
-    const w = shuffle(list.filter(x => x.thumbnail).slice())[0] || list[0];
+    a.href = PLAY; a.target = '_blank'; a.rel = 'noopener';
+    const w = shuffle(list.filter(x => x.thumbnail))[0] || list[0];
     const img = new Image();
-    img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.src = thumb(w); img.alt = '';
+    img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer'; img.src = thumb(w); img.alt = '';
     const s = document.createElement('span');
     s.textContent = name;
     const sm = document.createElement('small');
@@ -78,7 +86,7 @@ async function live() {
   const stats = document.querySelectorAll('[data-stat]');
   if (!wall && !colls && !stats.length) return;
   try {
-    const walls = (await (await fetch(FEED, { cache: 'no-cache' })).json()).filter(w => w && w.url);
+    const walls = (await (await fetch(FEED)).json()).filter(w => w && w.url);
     if (wall) buildWall(wall, walls);
     const nColls = colls ? buildCollections(colls, walls, +colls.dataset.limit || 8) : new Set(walls.flatMap(collsOf)).size;
     stats.forEach(s => {
@@ -93,7 +101,7 @@ live();
 
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-// contact form -> FormSubmit (emails the site owner)
+// contact form -> serverless mailer (Gmail SMTP, credentials stay server-side)
 const form = document.getElementById('contact-form');
 form?.addEventListener('submit', async e => {
   e.preventDefault();
@@ -108,13 +116,27 @@ form?.addEventListener('submit', async e => {
   if (bad) { status.className = 'form-status err'; status.textContent = 'Please fill in your name, a valid email and a message.'; bad.focus(); return; }
   btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
   try {
-    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    const res = await fetch(CONTACT_API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+    if (!res.ok || !data.ok) throw new Error(data.error || '');
     form.reset();
     status.className = 'form-status ok'; status.textContent = "Thanks! Your message was sent. I'll get back to you soon.";
   } catch (err) {
     console.warn('form error', err);
-    status.className = 'form-status err'; status.textContent = 'Could not send right now. Please try again in a minute.';
+    status.className = 'form-status err';
+    status.textContent = err.message || 'Could not send right now. Please try again in a minute, or reach me on LinkedIn.';
   } finally { btn.disabled = false; }
 });
+
+// ads load after the page settles so they never block the first paint
+if (document.documentElement.dataset.ads === 'on') {
+  addEventListener('load', () => setTimeout(() => {
+    const s = document.createElement('script');
+    s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9423008910825304';
+    document.head.append(s);
+  }, 2500));
+}
