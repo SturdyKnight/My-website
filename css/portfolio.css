@@ -226,3 +226,16 @@ a { color: inherit; }
 .plate-photo { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; margin: -26px -26px 20px; border-bottom: 1.5px solid var(--ink); }
 .plate::before, .plate::after { z-index: 1; background: var(--paper); }
 .hero-grid { align-items: center; }
+
+/* nav Pac-Man: chomps along a row of dots */
+.pac { position: relative; width: 46px; height: 24px; flex: none; overflow: hidden; }
+.pac-man { position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--signal);
+  clip-path: polygon(50% 50%, 100% 15%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 85%);
+  animation: chomp .32s steps(2) infinite alternate; }
+@keyframes chomp { from { clip-path: polygon(50% 50%, 100% 15%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 85%); } to { clip-path: polygon(50% 50%, 100% 48%, 100% 0, 0 0, 0 100%, 100% 100%, 100% 52%); } }
+.pac-dots { position: absolute; left: 0; top: 10px; display: flex; gap: 8px; animation: dots 1.2s linear infinite; }
+.pac-dots i { width: 4px; height: 4px; background: var(--ink); border-radius: 1px; flex: none; }
+.pac-dots { left: 14px; }
+@keyframes dots { from { transform: translateX(24px); } to { transform: translateX(-12px); } }
+@media (prefers-reduced-motion: reduce) { .pac-man, .pac-dots { animation: none; } }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15140f"/>
+  <path d="M32 32 L54 19 A25 25 0 1 0 54 45 Z" fill="#ff4f1f">
+    <animate attributeName="d" dur=".5s" repeatCount="indefinite"
+      values="M32 32 L54 19 A25 25 0 1 0 54 45 Z;M32 32 L57 31 A25 25 0 1 0 57 33 Z;M32 32 L54 19 A25 25 0 1 0 54 45 Z"/>
+  </path>
+  <circle cx="32" cy="20" r="3.4" fill="#15140f"/>
+</svg>
