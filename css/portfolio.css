@@ -206,3 +206,10 @@ a { color: inherit; }
   .led { animation: none; }
   .btn, .mini { transition: none; }
 }
+
+/* contact photo */
+.polaroid { position: relative; width: 220px; margin: 0 0 30px; padding: 10px 10px 0; background: #f7f5ee; transform: rotate(-3deg); box-shadow: 0 14px 30px rgba(0, 0, 0, .45); }
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(2deg); background: rgba(255, 79, 31, .78); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid figcaption { padding: 10px 2px 12px; font: 500 13px/1 var(--mono); color: var(--ink); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .polaroid { transform: none; } }
