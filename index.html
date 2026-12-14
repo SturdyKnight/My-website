@@ -1,225 +1,266 @@
 <!DOCTYPE html>
-<html lang="en" data-ads="on">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Suraj Shankhpal — Developer, Pune | Portfolio</title>
-  <meta name="description" content="Suraj Shankhpal is a full-stack and Android developer from Pune, Maharashtra. I make Wallycon, a curated wallpaper app with new walls every day, and Vibez, a minimal Material You icon pack.">
+  <script>if (location.hash === '#apps' || location.hash === '#collections') location.replace('apps/' + location.hash);</script>
+  <title>Suraj Shankhpal — Security, IoT &amp; Infrastructure | Pune</title>
+  <meta name="description" content="Suraj Shankhpal builds ESP32 security hardware, writes its firmware, and runs his own servers. Portfolio of IoT, cybersecurity and self-hosting projects from Pune, India.">
   <meta name="author" content="Suraj Shankhpal">
-  <meta name="theme-color" content="#0b0a12">
-  <meta property="og:title" content="Suraj Shankhpal — Developer portfolio">
-  <meta property="og:url" content="https://sturdyknight.github.io/My-website/">
-  <meta property="og:site_name" content="Suraj Shankhpal">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f2efe6">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sturdyknight.github.io/My-website/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://sturdyknight.github.io/My-website/">
+  <meta property="og:site_name" content="Suraj Shankhpal">
+  <meta property="og:title" content="Suraj Shankhpal — Security, IoT &amp; Infrastructure">
+  <meta property="og:description" content="ESP32 security hardware, custom firmware and self-hosted servers.">
+  <meta property="og:image" content="https://sturdyknight.github.io/My-website/assets/img/work/multitool.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="me" href="https://github.com/SturdyKnight">
-  <link rel="me" href="https://www.linkedin.com/in/suraj-shankhpal-010a35271">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sturdyknight.github.io/My-website/#suraj","name":"Suraj Shankhpal","alternateName":["SturdyKnight","Suraj Shankhpal developer"],"url":"https://sturdyknight.github.io/My-website/","image":"https://sturdyknight.github.io/My-website/assets/img/suraj.jpg","jobTitle":"Full-stack & Android Developer","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"knowsAbout":["Android development","Kotlin","Full-stack web development","Node.js","React","Python","FastAPI","Docker","Self-hosting","Cybersecurity","UI/UX design"],"sameAs":["https://github.com/SturdyKnight","https://www.linkedin.com/in/suraj-shankhpal-010a35271","https://www.instagram.com/capzi.e","https://play.google.com/store/apps/dev?id=6388385826342044804"]},{"@type":"WebSite","@id":"https://sturdyknight.github.io/My-website/#site","url":"https://sturdyknight.github.io/My-website/","name":"Suraj Shankhpal","publisher":{"@id":"https://sturdyknight.github.io/My-website/#suraj"}},{"@type":"SoftwareApplication","name":"Wallycon","operatingSystem":"Android","applicationCategory":"PersonalizationApplication","url":"https://play.google.com/store/apps/details?id=com.suraj.wallycon","offers":{"@type":"Offer","price":"50","priceCurrency":"INR"},"author":{"@id":"https://sturdyknight.github.io/My-website/#suraj"}}]}</script>
-  <meta property="og:description" content="Curated wallpapers, fresh every day, and minimal icons for Android.">
-  <meta property="og:image" content="https://sturdyknight.github.io/My-website/assets/img/wallycon/feature.jpg">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.ico">
+  <link rel="me" href="https://www.linkedin.com/in/surajshankhpal/">
+  <link rel="icon" href="assets/img/suraj-64.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sturdyknight.github.io/My-website/#suraj","name":"Suraj Shankhpal","alternateName":"SturdyKnight","url":"https://sturdyknight.github.io/My-website/","image":"https://sturdyknight.github.io/My-website/assets/img/suraj.jpg","jobTitle":"Security & IoT Developer","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"knowsAbout":["Cybersecurity","Wireless security","IoT","ESP32","Embedded C++","Firmware","Linux","Docker","Self-hosting","Android"],"sameAs":["https://github.com/SturdyKnight","https://www.linkedin.com/in/surajshankhpal/","https://www.instagram.com/capzi.e","https://play.google.com/store/apps/dev?id=6388385826342044804"]},{"@type":"WebSite","url":"https://sturdyknight.github.io/My-website/","name":"Suraj Shankhpal","publisher":{"@id":"https://sturdyknight.github.io/My-website/#suraj"}}]}</script>
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQG1SNNEK5"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VQG1SNNEK5');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
-    <a class="brand" href="./"><img class="brand-dot" src="assets/img/suraj-64.jpg" alt="" width="30" height="30">Suraj Shankhpal</a>
+    <a class="brand" href="./"><img src="assets/img/suraj-64.jpg" alt="" width="32" height="32">Suraj Shankhpal</a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul id="menu">
-      <li><a href="#apps">Apps</a></li>
-      <li><a href="#collections">Collections</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#lab">Home lab</a></li>
+      <li><a href="#log">Log</a></li>
+      <li><a href="apps/">Apps</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
     </ul>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="glow" aria-hidden="true"></div>
+    <!-- hero -->
+    <section class="hero" id="about">
       <div class="wrap hero-grid">
-        <div class="reveal">
-          <span class="pill"><span class="live-dot" aria-hidden="true"></span>Hi, I'm <b>Suraj Shankhpal</b></span>
-          <h1 id="hero-title">I make apps that make your phone <span class="grad">feel like you.</span></h1>
-          <p class="lede">App developer and graphic artist. I build hand-picked wallpapers and minimal icons for your home screen, with 5 new walls dropping every day.</p>
-          <div class="cta">
-            <a class="btn btn-sun" href="https://play.google.com/store/apps/details?id=com.suraj.wallycon" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Zm11.3 11.3 2.4 2.4-11.1 6.4 8.7-8.8Zm3.6-3.6 3 1.7c.8.5.8 1.6 0 2.1l-3 1.7-2.6-2.7 2.6-2.8ZM6.2 2.1l11.1 6.4-2.4 2.4-8.7-8.8Z"/></svg>
-              Get Wallycon
-            </a>
-            <a class="btn btn-ghost" href="#apps">See my apps</a>
-          </div>
-          <div class="stats">
-            <div class="stat"><b data-stat="total">550+</b><span>wallpapers</span></div>
-            <div class="stat"><b data-stat="collections">20+</b><span>collections</span></div>
-            <div class="stat"><b>Daily</b><span>fresh drops</span></div>
+        <div>
+          <p class="tag"><span class="led" aria-hidden="true"></span>Available for security, IoT &amp; infra roles</p>
+          <h1 class="name">Suraj<br>Shankhpal</h1>
+          <p class="lede">I solder ESP32 boards that test wireless networks, write the firmware that runs them, and host everything I ship on servers I built myself.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="#work">See the work</a>
+            <a class="btn btn-line" href="https://github.com/SturdyKnight" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/surajshankhpal/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
+        <aside class="plate" aria-label="Quick facts">
+          <img class="plate-face" src="assets/img/suraj.jpg" alt="Suraj Shankhpal" width="120" height="120">
+          <dl>
+            <div><dt>Based</dt><dd>Pune, India</dd></div>
+            <div><dt>Focus</dt><dd>Wireless security · Embedded · Self-hosting</dd></div>
+            <div><dt>Writes</dt><dd>C++, Python, TypeScript, Kotlin, Bash</dd></div>
+            <div><dt>Runs</dt><dd>Linux, Docker, Cloudflare Tunnel</dd></div>
+            <div><dt>Shipped</dt><dd>A paid Play Store app and a Chrome extension</dd></div>
+          </dl>
+          <p class="plate-foot">REV 2026.12 · SK-PORTFOLIO</p>
+        </aside>
+      </div>
+    </section>
 
-        <div class="wall" id="wall" aria-label="Wallpapers from Wallycon">
-          <div class="col"><div class="track">
-            <figure class="tile" style="margin:0"><img src="assets/img/wallycon/shot1.jpg" alt="Wallycon wallpaper grid"></figure>
-            <figure class="tile" style="margin:0"><img src="assets/img/wallycon/shot2.jpg" alt="Curated wallpapers"></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/wallycon/shot1.jpg" alt=""></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/wallycon/shot2.jpg" alt=""></figure>
-          </div></div>
-          <div class="col"><div class="track">
-            <figure class="tile" style="margin:0"><img src="assets/img/wallycon/shot3.jpg" alt="Dark mode"></figure>
-            <figure class="tile" style="margin:0"><img src="assets/img/vibez/shot1.jpg" alt="Vibez icon pack"></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/wallycon/shot3.jpg" alt=""></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/vibez/shot1.jpg" alt=""></figure>
-          </div></div>
-          <div class="col"><div class="track">
-            <figure class="tile" style="margin:0"><img src="assets/img/wallycon/shot4.jpg" alt="Material You"></figure>
-            <figure class="tile" style="margin:0"><img src="assets/img/wallycon/shot5.jpg" alt="High quality"></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/wallycon/shot4.jpg" alt=""></figure>
-            <figure class="tile" style="margin:0" aria-hidden="true"><img src="assets/img/wallycon/shot5.jpg" alt=""></figure>
-          </div></div>
+    <!-- work -->
+    <section id="work" class="block">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no">J1</span>
+          <h2>Selected work</h2>
+          <p>Hardware first. Every board here was wired, flashed and debugged on my desk.</p>
+        </header>
+
+        <article class="sheet reveal">
+          <div class="sheet-bar"><span>SK-01</span><span class="status">On my desk</span></div>
+          <div class="sheet-body">
+            <figure class="sheet-photo"><img style="object-position:50% 68%" src="assets/img/work/multitool.jpg" alt="Hand-soldered ESP32 board with a 1.8 inch TFT, external antenna, DFPlayer module and three buttons" loading="lazy" width="540" height="960"></figure>
+            <div class="sheet-text">
+              <h3>ESP32 security multitool</h3>
+              <p class="sum">A handheld built on perfboard that runs my own fork of the open-source Bruce security firmware: Wi-Fi, BLE and 2.4&nbsp;GHz tools for testing networks I own, controlled from the buttons or a phone.</p>
+              <ul class="notes">
+                <li>Bruce needs 8&nbsp;MB of flash. I wrote a slim build profile and a custom board definition that fit it onto a 4&nbsp;MB ESP32: 700&nbsp;KB smaller, 13&nbsp;KB more free heap.</li>
+                <li>Added a "Desk Buddy" mode: pixel clock, live weather, and the song playing on my phone with album art, plus MP3 playback through a DFPlayer over UART.</li>
+                <li>Tracked down lwIP crashes caused by object destruction order, and watchdog resets from blocking HTTP calls.</li>
+              </ul>
+              <dl class="specs">
+                <div><dt>MCU</dt><dd>ESP32-WROOM, 4&nbsp;MB</dd></div>
+                <div><dt>Display</dt><dd>1.8" ST7735 TFT</dd></div>
+                <div><dt>Radio</dt><dd>Wi-Fi, BLE, nRF24</dd></div>
+                <div><dt>Stack</dt><dd>C++, PlatformIO, FreeRTOS</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class="sheet reveal">
+          <div class="sheet-bar"><span>SK-02</span><span class="status">Wearable</span></div>
+          <div class="sheet-body">
+            <figure class="sheet-photo"><img style="object-position:50% 62%" src="assets/img/work/badge.jpg" alt="Suraj holding his Cyber Badge: an ESP32-C3 with a TFT showing a photo and an OLED name card" loading="lazy" width="800" height="1066"></figure>
+            <div class="sheet-text">
+              <h3>Cyber Badge</h3>
+              <p class="sum">A keychain badge for meetups. The TFT loops short animations, and the OLED shows my name with a Pac-Man chase running underneath.</p>
+              <ul class="notes">
+                <li>Built <b>Badge Studio</b>, a small web app: drop in a GIF or photo and it converts it into firmware headers, then compiles and flashes the badge in one click.</li>
+                <li>Squeezed six clips into 97% of the flash and drives both screens from separate FreeRTOS tasks at around 13&nbsp;fps.</li>
+              </ul>
+              <dl class="specs">
+                <div><dt>MCU</dt><dd>ESP32-C3 Super Mini</dd></div>
+                <div><dt>Displays</dt><dd>SPI TFT + 1.3" I2C OLED</dd></div>
+                <div><dt>Tools</dt><dd>Node.js, ffmpeg, arduino-cli</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <div class="mini-grid">
+          <article class="mini reveal">
+            <p class="mini-no">SK-03 · Security research</p>
+            <h3>Wi-Fi deauth tester</h3>
+            <p>An ESP32 tool for checking how my own access points handle 802.11 deauthentication frames. It is hard-locked to one SSID I own and refuses to transmit if that network isn't found. Worked around ESP32 core 4.0 blocking raw frame injection.</p>
+            <p class="chips">ESP32 · 802.11 · C++</p>
+          </article>
+          <article class="mini reveal">
+            <p class="mini-no">SK-04 · Chrome Web Store</p>
+            <h3><img src="assets/img/work/tabspace.jpg" alt="" width="22" height="22"> <a href="https://chromewebstore.google.com/detail/fnpgpmmnhambpdocegepkemhmkiebmhm" target="_blank" rel="noopener">Tabspace</a></h3>
+            <p>A tab manager I built because every alternative put basic sync behind a subscription. Tags, folders, spaces, sticky notes and one-click stash, synced across browsers and devices.</p>
+            <p class="chips">Chrome extension · JavaScript · Sync</p>
+          </article>
+          <article class="mini reveal">
+            <p class="mini-no">SK-05 · Google Play</p>
+            <h3><a href="apps/">Wallycon</a></h3>
+            <p>A paid Android wallpaper app with 550+ hand-picked 4K walls, rated 5.0. A scheduled pipeline finds new wallpapers, checks every image and publishes a JSON feed, so the app needs no backend.</p>
+            <p class="chips">Kotlin · Android · Automation</p>
+          </article>
+          <article class="mini reveal">
+            <p class="mini-no">SK-06 · Pocket lab</p>
+            <h3>Kali on a phone</h3>
+            <p>A Poco X3 running Kali NetHunter in Termux as a portable workstation, reachable over an SSH relay so I can work on my servers from anywhere.</p>
+            <p class="chips">Kali · NetHunter · SSH</p>
+          </article>
+        </div>
+
+        <details class="more">
+          <summary>More builds</summary>
+          <ul>
+            <li><b>Now-playing LCD:</b> ESP32 and a 16x2 I2C display that shows the song on my phone.</li>
+            <li><b>Cheeesy Delight:</b> full-stack web build with Firebase, an admin dashboard and deployment.</li>
+            <li><b>Nook for Windows:</b> a C# desktop widget, ported from a macOS app.</li>
+            <li><b><a href="https://github.com/SturdyKnight/Web-Stego" target="_blank" rel="noopener">Web-Stego</a>:</b> hide and extract data inside images, in Python.</li>
+            <li><b><a href="apps/">Vibez</a>:</b> a minimal Material You icon pack.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- lab -->
+    <section id="lab" class="block block-ink">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no">J2</span>
+          <h2>Home lab</h2>
+          <p>I don't pay for hosting. My live sites run on two Linux machines at home.</p>
+        </header>
+        <div class="lab-grid">
+          <div class="diagram reveal" role="img" aria-label="Diagram: visitors reach Cloudflare, which tunnels to a Kali server running Docker stacks, alongside a second headless Linux machine">
+            <div class="node node-out">Internet<small>visitors</small></div>
+            <div class="wire"><span>HTTPS</span></div>
+            <div class="node node-cf">Cloudflare<small>tunnel, no open ports</small></div>
+            <div class="wire"><span>outbound only</span></div>
+            <div class="rack">
+              <div class="node">Server 1 · Kali<small>Docker Compose stacks, auto-deploy, monitoring</small></div>
+              <div class="node">Server 2 · headless<small>photo library, background jobs</small></div>
+            </div>
+          </div>
+          <ul class="lab-list reveal">
+            <li><b>Zero exposed ports.</b> Every site goes out through Cloudflare Tunnel; nothing on my network listens to the internet.</li>
+            <li><b>Scripted deploys.</b> One command pulls the latest code and rebuilds the right Docker stack.</li>
+            <li><b>One command for the fleet.</b> A small CLI and a dashboard show service health across both machines.</li>
+            <li><b>Reachable from anywhere.</b> Reverse SSH relays instead of a VPN.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="apps" aria-labelledby="apps-title">
+    <!-- log -->
+    <section id="log" class="block">
       <div class="wrap">
-        <div class="head reveal">
-          <p class="eyebrow">My apps</p>
-          <h2 class="h2" id="apps-title">Two apps. One aesthetic home screen.</h2>
-          <p class="sub">Use them together: Vibez icons on top, a Wallycon wall underneath.</p>
-        </div>
-        <div class="apps">
-          <article class="app reveal" style="--accent: var(--purple)">
-            <div class="app-top">
-              <img class="app-icon" src="assets/img/wallycon/icon-192.jpg" alt="" width="68" height="68">
-              <div><h3>Wallycon</h3><span class="tag">Wallpaper app</span></div>
-            </div>
-            <p>High-res, properly curated wallpapers, with new ones added every single day. Browse by collection, save favourites, and switch between light and dark.</p>
-            <ul class="chips"><li>Daily drops</li><li>Collections</li><li>Favourites</li><li>Material You</li><li>Dark mode</li></ul>
-            <div class="app-actions">
-              <a class="btn btn-sun btn-sm" href="https://play.google.com/store/apps/details?id=com.suraj.wallycon" target="_blank" rel="noopener">Download</a>
-              <a class="btn btn-ghost btn-sm" href="wallycon/wallycon.html">Learn more</a>
-            </div>
-            <div class="app-shots" aria-hidden="true">
-              <img src="assets/img/wallycon/shot1.jpg" alt="" loading="lazy">
-              <img src="assets/img/wallycon/shot3.jpg" alt="" loading="lazy">
-              <img src="assets/img/wallycon/shot4.jpg" alt="" loading="lazy">
-            </div>
-          </article>
+        <header class="sec-head">
+          <span class="sec-no">J3</span>
+          <h2>Log</h2>
+          <p>Milestones and events.</p>
+        </header>
+        <ol class="log">
+          <li class="reveal"><time>2026</time><div><b>Launched Tabspace</b> on the Chrome Web Store.</div></li>
+          <li class="reveal"><time>2026</time><div><b>Built the ESP32 multitool and Cyber Badge</b>, hardware and firmware.</div></li>
+          <li class="reveal"><time>2025</time><div><b>Smart India Hackathon 2025:</b> my team was selected in the internal round at Parvatibai Genba Moze College of Engineering.</div></li>
+          <li class="reveal"><time>2025</time><div><b>DevFest Pune 2025:</b> attended talks and met engineers from the Google developer community.</div></li>
+          <li class="reveal"><time>2022</time><div><b>Released Wallycon</b> on Google Play. Still updated, now at 550+ wallpapers.</div></li>
+        </ol>
+      </div>
+    </section>
 
-          <article class="app reveal" style="--accent: var(--sky)">
-            <div class="app-top">
-              <img class="app-icon" src="assets/img/vibez/icon.jpg" alt="" width="68" height="68">
-              <div><h3>Vibez</h3><span class="tag">Icon pack</span></div>
-            </div>
-            <p>Minimal icons inspired by Material You, updated often and keeping the same clean feel. Works with most launchers and comes with free wallpapers and widget templates.</p>
-            <ul class="chips"><li>Minimal icons</li><li>Most launchers</li><li>Widget templates</li><li>Free walls</li></ul>
-            <div class="app-actions">
-              <a class="btn btn-sun btn-sm" href="https://play.google.com/store/apps/dev?id=6388385826342044804" target="_blank" rel="noopener">Download</a>
-              <a class="btn btn-ghost btn-sm" href="vibez/vibez.html">Learn more</a>
-            </div>
-            <div class="app-shots" aria-hidden="true">
-              <img src="assets/img/vibez/shot1.jpg" alt="" loading="lazy">
-              <img src="assets/img/vibez/shot2.jpg" alt="" loading="lazy">
-              <img src="assets/img/vibez/shot3.jpg" alt="" loading="lazy">
-            </div>
-          </article>
+    <!-- toolbox -->
+    <section class="block block-tight">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-no">J4</span>
+          <h2>Toolbox</h2>
+        </header>
+        <div class="tools">
+          <div><h3>Security</h3><p>Kali Linux, Wi-Fi &amp; BLE testing, 802.11, CTFs</p></div>
+          <div><h3>Embedded</h3><p>ESP32, C/C++, PlatformIO, Arduino, FreeRTOS, SPI, I2C, UART</p></div>
+          <div><h3>Infra</h3><p>Linux, Docker, Cloudflare, Caddy, Nginx, systemd, PM2</p></div>
+          <div><h3>Software</h3><p>Python, TypeScript, Node.js, React, Kotlin, PostgreSQL</p></div>
         </div>
       </div>
     </section>
 
-    <section id="collections" aria-labelledby="coll-title">
-      <div class="wrap">
-        <div class="head reveal">
-          <p class="eyebrow">Inside Wallycon</p>
-          <h2 class="h2" id="coll-title">Pick your vibe.</h2>
-          <p class="sub">Live from the app: these are the real collections, updated every day.</p>
+    <!-- contact -->
+    <section id="contact" class="block block-ink">
+      <div class="wrap contact-grid">
+        <div>
+          <header class="sec-head">
+            <span class="sec-no">J5</span>
+            <h2>Contact</h2>
+          </header>
+          <p class="contact-lede">Hiring for security, IoT or infrastructure, or want something built? Send a message and it lands straight in my inbox.</p>
+          <ul class="links">
+            <li><a href="https://www.linkedin.com/in/surajshankhpal/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/SturdyKnight" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://www.instagram.com/capzi.e" target="_blank" rel="noopener">Instagram ↗</a></li>
+          </ul>
         </div>
-        <div class="colls reveal" id="colls" data-limit="12">
-          <a class="coll" href="wallycon/wallycon.html"><img src="assets/img/wallycon/shot1.jpg" alt=""><span>Aesthetic</span></a>
-          <a class="coll" href="wallycon/wallycon.html"><img src="assets/img/wallycon/shot2.jpg" alt=""><span>Minimalist</span></a>
-          <a class="coll" href="wallycon/wallycon.html"><img src="assets/img/wallycon/shot3.jpg" alt=""><span>Anime</span></a>
-          <a class="coll" href="wallycon/wallycon.html"><img src="assets/img/wallycon/shot5.jpg" alt=""><span>Skies</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="head reveal">
-          <p class="eyebrow">About me</p>
-          <h2 class="h2" id="about-title">A bit of everything 😅</h2>
-        </div>
-        <div class="team">
-          <article class="member reveal">
-            <img src="assets/img/suraj.jpg" alt="Suraj Shankhpal" width="96" height="96" loading="lazy">
-            <div>
-              <h3>Suraj Shankhpal</h3>
-              <p class="role">Full-stack &amp; Android developer · Graphic artist · Pune</p>
-              <p>I build the apps, design the graphics and curate every wallpaper myself. I'm from Maharashtra, India, and I'm always making something new for your home screen.</p>
-            </div>
-          </article>
-          <article class="member reveal">
-            <img src="assets/img/sangharaj.png" alt="Sangharaj's avatar" width="96" height="96" loading="lazy">
-            <div>
-              <h3>Sangharaj</h3>
-              <p class="role">Collaborator · Ideas &amp; UI/UX</p>
-              <p>A friend who helps with ideas and UI/UX design. He's self-taught and loves podcasts and books 💙</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="big-cta reveal">
-          <p class="eyebrow">Say hi</p>
-          <h2 class="h2" id="contact-title">Got an idea, a bug, or a wallpaper request?</h2>
-          <p class="sub">Send me a message and I'll get back to you by email.</p>
-          <form class="form" id="contact-form" action="https://formsubmit.co/ajax/contact@fibonce.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="New message from your website">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="row2">
-              <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
-              <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-            </div>
-            <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
-            <label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
-            <button class="btn btn-sun" type="submit">Send message</button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+        <form class="form" id="contact-form" method="POST" novalidate>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row2">
+            <label>Name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+          </div>
+          <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+          <label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+          <button class="btn btn-sun" type="submit">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <a class="brand" href="./"><img class="brand-dot" src="assets/img/suraj-64.jpg" alt="" width="30" height="30">Suraj Shankhpal</a>
-          <p style="margin:10px 0 0">App developer &amp; graphic artist · Maharashtra, India.</p>
-        </div>
-        <nav aria-label="Legal">
-          <a href="wallycon/csupport.html">Customer Support</a>
-          <a href="wallycon/privacypolicy.html">Privacy Policy</a>
-          <a href="wallycon/tandc.html">Terms &amp; Conditions</a>
-          <a href="wallycon/refundpolicy.html">Refund Policy</a>
-        </nav>
-        <div class="socials">
-          <a href="https://github.com/SturdyKnight" target="_blank" rel="noopener" aria-label="Suraj on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
-          <a href="#contact" aria-label="Contact Suraj"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></a>
-        </div>
-      </div>
-      <p class="copy">© <span data-year>2026</span> Suraj Shankhpal. All rights reserved.</p>
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>© <span data-year>2026</span> Suraj Shankhpal · Pune</p>
+      <p><a href="apps/">Apps</a> · <a href="wallycon/privacypolicy.html">Privacy</a> · <a href="wallycon/tandc.html">Terms</a></p>
     </div>
   </footer>
 
