@@ -7,7 +7,9 @@
   <title>Suraj Shankhpal — Security, IoT &amp; Infrastructure | Pune</title>
   <meta name="description" content="Suraj Shankhpal builds ESP32 security hardware, writes its firmware, and runs his own servers. Portfolio of IoT, cybersecurity and self-hosting projects from Pune, India.">
   <meta name="author" content="Suraj Shankhpal">
-  <meta name="theme-color" content="#f2efe6">
+  <meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141511" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://sturdyknight.github.io/My-website/">
   <meta property="og:type" content="profile">
@@ -35,6 +37,7 @@
 
   <header class="nav">
     <a class="brand" href="./"><span class="pac" aria-hidden="true"><span class="pac-dots"><i></i><i></i><i></i><i></i></span><span class="pac-man"></span></span>Suraj Shankhpal</a>
+    <div class="nav-right">
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul id="menu">
       <li><a href="#work">Work</a></li>
@@ -43,6 +46,8 @@
       <li><a href="apps/">Apps</a></li>
       <li><a class="nav-cta" href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+    </div>
   </header>
 
   <main id="main">
@@ -280,6 +285,7 @@
     </div>
   </footer>
 
+  <script>document.querySelector(".theme-btn").addEventListener("click",function(){var t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);});</script>
   <script src="js/site.js" type="module"></script>
 </body>
 </html>
