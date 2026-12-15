@@ -238,7 +238,7 @@ a { color: inherit; }
 @media (max-width: 600px) { .mini-grid { grid-template-columns: 1fr; } }
 
 /* hero photo inside the fact plate */
-.plate-photo { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; margin: -26px -26px 20px; border-bottom: 1.5px solid var(--ink); }
+.plate-photo { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: auto; margin: -26px -26px 20px; border-bottom: 1.5px solid var(--ink); }
 .plate::before, .plate::after { z-index: 1; background: var(--paper); }
 .hero-grid { align-items: center; }
 
