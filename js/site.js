@@ -140,3 +140,19 @@ if (document.documentElement.dataset.ads === 'on') {
     document.head.append(s);
   }, 2500));
 }
+
+// wake the mailer (cold start ~1.4s) as soon as someone starts the form, so Send answers fast
+form?.addEventListener('focusin', () => fetch(CONTACT_API, { method: 'GET', mode: 'no-cors' }).catch(() => {}), { once: true });
+
+// Buy Me a Coffee button, loaded after the page has painted so it never slows first load
+function loadBmc() {
+  const s = document.createElement('script');
+  Object.assign(s.dataset, { name: 'BMC-Widget', cfasync: 'false', id: 'suraj.dev', description: 'Support me on Buy me a coffee!',
+    message: 'Support me here ', color: '#FFFF00', position: 'Right', x_margin: '18', y_margin: '18' });
+  s.src = 'https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';
+  // the widget renders on DOMContentLoaded, which has already fired by now
+  s.onload = () => document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
+  document.body.appendChild(s);
+}
+if (document.readyState === 'complete') setTimeout(loadBmc, 800);
+else addEventListener('load', () => setTimeout(loadBmc, 800));
